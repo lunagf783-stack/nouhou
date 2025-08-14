@@ -180,11 +180,12 @@ const GameScene = () => {
         return bullet.x > 0 && bullet.x < canvas.width && bullet.y > 0 && bullet.y < canvas.height;
       });
 
-      // Collision detection
-      bullets.forEach((bullet, bulletIndex) => {
+      // Collision detection - Player bullets vs Boss
+      for (let i = bullets.length - 1; i >= 0; i--) {
+        const bullet = bullets[i];
         const dist = Math.sqrt((bullet.x - boss.x) ** 2 + (bullet.y - boss.y) ** 2);
         if (dist < bullet.radius + boss.radius) {
-          bullets.splice(bulletIndex, 1);
+          bullets.splice(i, 1);
           boss.hp -= 10;
           setBossHP(boss.hp);
           
@@ -193,15 +194,19 @@ const GameScene = () => {
             dispatch({ type: 'BOSS_DEFEATED', bossId: parseInt(bossId) });
           }
         }
-      });
+      }
 
-      enemyBullets.forEach((bullet, bulletIndex) => {
+      // Collision detection - Enemy bullets vs Player
+      for (let i = enemyBullets.length - 1; i >= 0; i--) {
+        const bullet = enemyBullets[i];
         const dist = Math.sqrt((bullet.x - player.x) ** 2 + (bullet.y - player.y) ** 2);
         if (dist < bullet.radius + player.radius) {
+          enemyBullets.splice(i, 1); // Remove the enemy bullet that hit
           setGameState('defeat');
           dispatch({ type: 'PLAYER_DIED' });
+          break; // Exit loop since player is dead
         }
-      });
+      }
 
       // Check if out of bullets
       if (playerBullets <= 0 && bullets.length === 0 && boss.hp > 0) {
