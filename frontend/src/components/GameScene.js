@@ -158,11 +158,12 @@ const GameScene = () => {
         for (let i = 0; i < bulletCount; i++) {
           const angle = (Math.PI * 2 / bulletCount) * i + boss.shootTimer * 0.05;
           enemyBullets.push({
-            x: boss.x,
-            y: boss.y,
+            x: boss.x + Math.cos(angle) * (boss.radius + 5), // Start outside boss
+            y: boss.y + Math.sin(angle) * (boss.radius + 5),
             vx: Math.cos(angle) * 4,
             vy: Math.sin(angle) * 4,
-            radius: 8
+            radius: 8,
+            type: 'enemy' // Mark as enemy bullet
           });
         }
         boss.shootTimer = 0;
