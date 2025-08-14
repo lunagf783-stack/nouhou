@@ -127,15 +127,16 @@ const GameScene = () => {
       if (keys['a'] || keys['arrowleft']) player.x = Math.max(player.radius, player.x - 5);
       if (keys['d'] || keys['arrowright']) player.x = Math.min(canvas.width - player.radius, player.x + 5);
 
-      // Player shooting
+      // Player shooting - only allow one bullet at a time to prevent spam
       if (mouse.clicked && playerBullets > 0) {
         const angle = Math.atan2(mouse.y - player.y, mouse.x - player.x);
         bullets.push({
-          x: player.x,
-          y: player.y,
+          x: player.x + Math.cos(angle) * (player.radius + 5), // Start bullet outside player
+          y: player.y + Math.sin(angle) * (player.radius + 5),
           vx: Math.cos(angle) * 10,
           vy: Math.sin(angle) * 10,
-          radius: 5
+          radius: 5,
+          type: 'player' // Mark as player bullet
         });
         setPlayerBullets(prev => prev - 1);
         mouse.clicked = false;
