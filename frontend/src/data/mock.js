@@ -275,7 +275,7 @@ export const POWERUPS = [
     id: 14,
     name: 'Lightning',
     description: 'Chain lightning between enemies',
-    icon: 'Lightning',
+    icon: 'Zap',
     color: 'from-purple-400 to-indigo-500',
     effect: 'chain_lightning',
     rarity: 'epic'
