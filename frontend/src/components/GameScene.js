@@ -210,10 +210,14 @@ const GameScene = () => {
         }
       }
 
-      // Check if out of bullets
+      // Check if out of bullets AND no bullets in flight AND boss still alive
       if (playerBullets <= 0 && bullets.length === 0 && boss.hp > 0) {
-        setGameState('defeat');
-        dispatch({ type: 'PLAYER_DIED' });
+        setTimeout(() => {
+          if (bullets.length === 0 && boss.hp > 0 && playerBullets <= 0) {
+            setGameState('defeat');
+            dispatch({ type: 'PLAYER_DIED' });
+          }
+        }, 100); // Small delay to prevent immediate loss
       }
 
       // Draw boss
