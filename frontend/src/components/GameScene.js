@@ -210,14 +210,24 @@ const GameScene = () => {
         }
       }
 
-      // Check if out of bullets AND no bullets in flight AND boss still alive
+      // Check if truly out of bullets (wait a moment to let bullets travel)
       if (playerBullets <= 0 && bullets.length === 0 && boss.hp > 0) {
-        setTimeout(() => {
-          if (bullets.length === 0 && boss.hp > 0 && playerBullets <= 0) {
-            setGameState('defeat');
-            dispatch({ type: 'PLAYER_DIED' });
-          }
-        }, 100); // Small delay to prevent immediate loss
+        // Only trigger defeat if player has been out of bullets for a reasonable time
+        if (!window.outOfBulletsTimer) {
+          window.outOfBulletsTimer = setTimeout(() => {
+            if (bullets.length === 0 && boss.hp > 0 && playerBullets <= 0) {
+              setGameState('defeat');
+              dispatch({ type: 'PLAYER_DIED' });
+            }
+            window.outOfBulletsTimer = null;
+          }, 500); // Wait 500ms to ensure bullets have had time to hit
+        }
+      } else {
+        // Reset timer if player gains bullets or bullets are in flight
+        if (window.outOfBulletsTimer) {
+          clearTimeout(window.outOfBulletsTimer);
+          window.outOfBulletsTimer = null;
+        }
       }
 
       // Draw boss
