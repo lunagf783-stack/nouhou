@@ -23,7 +23,7 @@ const PowerupSelect = ({ onComplete }) => {
     { id: 11, name: 'Life Force', description: 'Regenerate HP on boss kill', icon: Heart, color: 'from-pink-500 to-red-500' },
     { id: 12, name: 'Explosive', description: 'Bullets explode on impact', icon: Bomb, color: 'from-orange-500 to-red-600' },
     { id: 13, name: 'Wind Walker', description: 'Move faster and smoother', icon: Wind, color: 'from-green-400 to-teal-500' },
-    { id: 14, name: 'Lightning', description: 'Chain lightning between enemies', icon: Lightning, color: 'from-purple-400 to-indigo-500' },
+    { id: 14, name: 'Lightning', description: 'Chain lightning between enemies', icon: Zap, color: 'from-purple-400 to-indigo-500' },
     { id: 15, name: 'Crystal Power', description: 'Bullets ricochet off walls', icon: Gem, color: 'from-emerald-400 to-cyan-500' }
   ];
 
