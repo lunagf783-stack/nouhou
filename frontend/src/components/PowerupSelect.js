@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useGame } from '../context/GameContext';
 import { Button } from './ui/button';
 import { Card } from './ui/card';
-import { Zap, Shield, Target, Swords, Eye, Clock, Flame, Snowflake, Star, Crown, Heart, Bomb, Wind, Lightning, Gem } from 'lucide-react';
+import { Zap, Shield, Target, Swords, Eye, Clock, Flame, Snowflake, Star, Crown, Heart, Bomb, Wind, Gem } from 'lucide-react';
 
 const PowerupSelect = ({ onComplete }) => {
   const { dispatch } = useGame();
